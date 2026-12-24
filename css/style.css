@@ -1,0 +1,100 @@
+/* ===== NỀN & BỐ CỤC CHUNG ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#070b18;color:#f4f6fb;
+  font-family:'Quicksand',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#sky{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible,#gift:focus-visible{outline:2px solid #ffd86b;outline-offset:3px}
+.hidden{display:none!important}
+
+/* ===== MÀN HÌNH CHỜ (chạm để bướm bay) ===== */
+#start{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:52vh 20px 0;text-align:center;background:none;border:0;width:100%;transition:opacity .7s}
+#start b{font-family:'Dancing Script',cursive;font-size:clamp(2rem,9vw,3rem);color:#ffe3a3;text-shadow:0 2px 14px #000,0 0 30px #000}
+#start span{margin-top:8px;letter-spacing:1px;animation:breathe 1.8s infinite;text-shadow:0 2px 8px #000}
+#start.gone{opacity:0;pointer-events:none}
+#skip{position:fixed;z-index:7;top:calc(10px + env(safe-area-inset-top));right:10px;background:rgba(10,14,32,.7);
+  border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:700}
+
+/* ===== DẢI CODE ===== */
+#code{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:env(safe-area-inset-bottom);width:min(600px,100vw);
+  overflow:hidden;font:10.5px/15px ui-monospace,Menlo,Consolas,monospace;background:#020204;transition:opacity .5s,visibility .5s;pointer-events:none;
+  display:flex;flex-direction:column;justify-content:flex-start;padding-top:8px;box-shadow:0 -18px 24px #020204}
+#code.off{opacity:0;visibility:hidden}
+.ln{display:flex;white-space:pre;color:#c9cfdd;height:15px;flex:none;padding:0 8px}
+.ln i{font-style:normal;color:#4d5670;width:3.4em;flex:none}
+.ln.on{background:rgba(255,255,255,.06)}
+.ln .k{color:#ff8fc0}.ln .s{color:#a5e8a0}.ln .n{color:#ffcf7a}.ln .c{color:#68789c}
+
+/* ===== THIỆP KÍNH MỜ ===== */
+#card{position:fixed;z-index:4;left:50%;top:calc(50% - 22px);width:min(510px,84vw);max-height:calc(100% - 180px);
+  display:flex;flex-direction:column;padding:18px 20px 16px;border-radius:24px;
+  background:linear-gradient(160deg,rgba(28,38,70,.72),rgba(16,20,44,.66));
+  border:1px solid rgba(255,225,160,.28);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 34px rgba(255,200,90,.14);
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  opacity:0;visibility:hidden;transform:translate(-50%,-44%) scale(.92);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.3,1.2),visibility .8s}
+#card.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+h1{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,7.5vw,2.6rem);text-align:center;color:#ffd86b;
+  text-shadow:0 0 18px rgba(255,200,80,.5);line-height:1.25}
+#countdown{text-align:center;font-size:.84rem;color:#bcd0ff;margin:4px 0 10px;font-variant-numeric:tabular-nums;line-height:1.5}
+#countdown b{color:#fff}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-bottom:10px}
+.tabs button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:7px 2px;font-size:.76rem;font-weight:700;line-height:1.35}
+.tabs button span{display:block;font-size:1.15rem}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,#c8374d,#8f2147);border-color:#ffb3a7}
+#panel{overflow-y:auto;min-height:0;height:300px;flex:0 1 auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin}
+.note{white-space:pre-line;line-height:1.75;font-size:1rem}
+.cursor{display:inline-block;width:2px;height:1em;background:#ffd86b;vertical-align:-2px;animation:blink .8s steps(1) infinite}
+#signature{font-family:'Dancing Script',cursive;font-size:1.5rem;color:#ff9a95;text-align:right;margin-top:6px;opacity:0;transition:opacity 1.2s}
+#signature.on{opacity:1}
+
+/* ===== KỶ NIỆM (khung polaroid) ===== */
+.album{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.polaroid{background:#fbf7ee;color:#3a2c33;padding:8px 8px 4px;border-radius:5px;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.45);width:min(165px,60%,22vh)}
+.polaroid .ph{aspect-ratio:1/1;background:linear-gradient(145deg,#2c3a67,#7b3b63);display:flex;align-items:center;justify-content:center;font-size:3rem;overflow:hidden}
+.polaroid img{width:100%;height:100%;object-fit:cover}
+.polaroid figcaption{font-family:'Dancing Script',cursive;font-size:1.15rem;padding:3px 0;min-height:1.8em;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:7px 13px;font-size:.82rem;font-weight:700}
+.gold{background:linear-gradient(135deg,#ffe08a,#f0a94a);color:#3b2308;border:0}
+.hint{font-size:.76rem;color:#aebbe0;line-height:1.5}
+
+/* ===== LỜI NHẮN RIÊNG ===== */
+.secret{text-align:center;padding-top:22px}
+#envelope{font-size:4.2rem;background:none;border:0;animation:hop 2.6s infinite}
+#secret-text{text-align:left;animation:reveal 1.4s ease both}
+
+/* ===== THANH ĐIỀU KHIỂN & XEM ẢNH XUẤT ===== */
+#bar{position:fixed;z-index:6;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:rgba(10,14,32,.78);
+  border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+#bar button{background:none;border:0;font-size:1.15rem;min-width:36px;height:34px;border-radius:17px}
+#bar button:hover{background:rgba(255,255,255,.13)}
+#volume{width:clamp(56px,18vw,110px);accent-color:#ffd86b}
+#toast{position:fixed;z-index:9;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-160%);opacity:0;
+  background:rgba(12,16,36,.92);border:1px solid rgba(255,216,107,.45);padding:9px 16px;border-radius:18px;font-size:.88rem;
+  width:max-content;max-width:90vw;text-align:center;transition:.45s;pointer-events:none}
+#toast.on{transform:translate(-50%,0);opacity:1}
+#preview{position:fixed;inset:0;z-index:8;background:rgba(3,5,14,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+#preview img{max-width:100%;max-height:78%;border-radius:12px;box-shadow:0 0 40px rgba(255,200,90,.25)}
+#preview a{text-decoration:none}
+
+@keyframes hop{0%,55%,100%{transform:translateY(0)}68%{transform:translateY(-16px)}80%{transform:translateY(0)}88%{transform:translateY(-6px)}}
+@keyframes breathe{50%{opacity:.55}}
+@keyframes blink{50%{opacity:0}}
+@keyframes reveal{from{opacity:0;filter:blur(8px);transform:translateY(12px)}}
+
+/* Màn hình thấp (điện thoại xoay ngang) */
+@media (max-height:560px){
+  #card{top:calc(50% - 26px);max-height:calc(100% - 66px);padding:10px 16px}
+  h1{font-size:1.5rem}
+  #countdown{margin:0 0 6px;font-size:.74rem}
+  .tabs button span{display:inline;margin-right:3px;font-size:.9rem}
+  .tabs{margin-bottom:6px}
+  #signature{font-size:1.15rem}
+}
+@media (min-width:900px){#card{left:68%;width:min(500px,52vw)}}
+@media (prefers-reduced-motion:reduce){#envelope{animation:none}}
+
+#code { display: none;}

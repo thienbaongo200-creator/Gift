@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Một món quà dành riêng cho bạn 🎄🎂</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Toàn bộ khung cảnh được vẽ trên canvas -->
+<canvas id="sky" aria-label="Bó hoa kết từ những hạt sáng"></canvas>
+
+<!-- Màn hình chờ: trình duyệt chỉ cho phát nhạc sau khi người dùng chạm -->
+<button id="start"><b id="start-title"></b><span>Chạm để mở quà nhé (bật loa nha 🔔)</span></button>
+<button id="skip" class="hidden"></button>
+
+<!-- Dải code chạy theo tiến độ dựng hoa -->
+<div id="code" class="off" aria-hidden="true"><div id="code-inner"></div></div>
+
+<!-- Thiệp chính -->
+<main id="card">
+  <h1 id="title"></h1>
+  <div id="countdown"></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="wish"><span>🎄🎂</span>Lời chúc</button>
+    <button role="tab" data-tab="album" class="hidden"><span>📸</span>Kỷ niệm</button>
+    <button role="tab" data-tab="secret"><span>💌</span>Nhắn riêng</button>
+  </nav>
+  <section id="panel" role="tabpanel"></section>
+  <div id="signature"></div>
+</main>
+
+<!-- Thanh điều khiển -->
+<div id="bar" class="hidden">
+  <button id="mute" title="Tắt / mở nhạc" aria-label="Tắt hoặc mở nhạc">🔊</button>
+  <input id="volume" type="range" min="0" max="100" value="70" aria-label="Âm lượng">
+  <button id="peek" title="Ẩn thiệp để ngắm bó hoa" aria-label="Ẩn hoặc hiện thiệp">💐</button>
+  <button id="save" title="Lưu ảnh kỷ niệm" aria-label="Lưu ảnh kỷ niệm">📥 <small>Lưu ảnh</small></button>
+</div>
+
+<div id="toast" role="status"></div>
+
+<!-- Xem trước ảnh đã xuất -->
+<div id="preview" class="hidden">
+  <img id="preview-img" alt="Ảnh kỷ niệm">
+  <div class="hint">Trên điện thoại: nhấn giữ vào ảnh để lưu nếu nút tải không hoạt động.</div>
+  <div class="row">
+    <a id="download" class="pill gold" download="ky-niem.png">Tải ảnh PNG</a>
+    <button id="close-preview" class="pill">Đóng</button>
+  </div>
+</div>
+
+<!-- Nhạc nền: đường dẫn lấy từ GIFT_CONFIG.musicSrc -->
+<audio id="music" loop preload="auto" playsinline></audio>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
